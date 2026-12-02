@@ -3,7 +3,7 @@ import { projects } from "@/data/projects";
 import { abs } from "@/lib/seo";
 
 /** bump when the site's content changes meaningfully */
-const LAST_UPDATED = "2026-11-06";
+const LAST_UPDATED = "2026-12-02";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

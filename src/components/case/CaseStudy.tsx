@@ -433,15 +433,28 @@ function Showcase({ project }: { project: Project }) {
           </span>
           <span className="w-[54px]" aria-hidden />
         </div>
-        <div className="relative aspect-[16/10] overflow-hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={project.image}
-            alt=""
-            loading="lazy"
-            className="h-full w-full object-cover object-top"
+        {project.demoVideo ? (
+          // the narrated walkthrough plays inside the browser frame
+          <video
+            src={project.demoVideo}
+            poster={project.image}
+            controls
+            playsInline
+            preload="metadata"
+            aria-label={`${project.title} — narrated demo`}
+            className="block aspect-video w-full bg-black"
           />
-        </div>
+        ) : (
+          <div className="relative aspect-[16/10] overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.image}
+              alt=""
+              loading="lazy"
+              className="h-full w-full object-cover object-top"
+            />
+          </div>
+        )}
       </motion.figure>
       {project.gallery && project.gallery.length > 0 && (
         <div className="mx-auto mt-[8vh] grid max-w-[1400px] gap-6 sm:grid-cols-2">

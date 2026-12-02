@@ -3,7 +3,8 @@
  *
  * To add a project: append an object to `projects` below, drop a 16:10 image
  * at /public/projects/<slug>.webp (and optionally a short muted loop at
- * /public/projects/<slug>.mp4) — nothing else needs to change.
+ * /public/projects/<slug>.mp4, plus a narrated walkthrough as `demoVideo`, which
+ * plays on the case study) — nothing else needs to change.
  */
 
 export type ProjectCategory =
@@ -20,6 +21,7 @@ export interface Project {
   image: string; // /projects/<slug>.webp (16:10)
   gallery?: string[]; // extra images for the modal
   video?: string; // optional short muted loop for hover preview
+  demoVideo?: string; // optional narrated walkthrough, played in the case study's browser frame
   liveUrl?: string;
   repoUrl?: string;
   featured?: boolean; // featured projects get the large card treatment
@@ -46,6 +48,117 @@ export const projectCategories: ProjectCategory[] = [
 ];
 
 export const projects: Project[] = [
+  {
+    slug: "nimbus-works",
+    title: "Nimbus Works",
+    tagline: "An operations suite for running a digital agency, end to end.",
+    description:
+      "A workspace where an agency runs its projects and people: Kanban tasks with time tracking, SOPs that generate whole task chains across departments, attendance, real-time team chat, notes and an encrypted credentials vault. The public demo is seeded with fake data, resets every night and blocks destructive actions.",
+    category: ["Full Stack", "DevOps"],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Socket.IO",
+      "Docker",
+      "Nginx",
+    ],
+    highlights: [
+      "Visual SOP builder (React Flow) that turns a process into dependent tasks",
+      "Real-time chat over Socket.IO with replies, reactions, pins and read receipts",
+      "Four roles with JWT access and refresh-token rotation",
+      "Whole stack runs in ~175 MB on a 512 MB VPS",
+    ],
+    image: "/projects/nimbus-works.webp",
+    gallery: [
+      "/projects/nimbus-works-1.webp",
+      "/projects/nimbus-works-2.webp",
+      "/projects/nimbus-works-3.webp",
+      "/projects/nimbus-works-4.webp",
+    ],
+    video: "/projects/nimbus-works.mp4",
+    demoVideo: "/projects/nimbus-works-demo.mp4",
+    liveUrl: "https://nimbus.dexploit.space",
+    repoUrl: "https://github.com/m-Afnan2018/nimbus-works",
+    featured: true,
+    year: 2026,
+    role: "Solo — design, full-stack build and deployment",
+    challenge:
+      "An agency's work lives in too many places: tasks in one tool, processes in documents, chat in another app and attendance in a spreadsheet. The goal was one workspace where a repeatable process becomes real, tracked work.",
+    approach: [
+      {
+        title: "Processes that create the work",
+        body: "SOPs are drawn as a node graph. Starting one on a project generates the dependent task chain across departments, and each task stays blocked until the one before it is done.",
+      },
+      {
+        title: "Tasks you can actually track",
+        body: "Kanban and list views, checklists, delegation, group tasks with per-member contributions, and a start / pause / hold / finish timer on every task.",
+      },
+      {
+        title: "The team in the same place",
+        body: "Real-time direct, group and department chat, check-in and check-out with remote and hybrid modes, a team calendar, and in-app plus Web Push notifications.",
+      },
+      {
+        title: "Small enough for a 512 MB server",
+        body: "Both frontends are static exports served by nginx, so no Next.js server runs in production. Node heaps are capped and every container has a memory limit; the whole stack idles at about 175 MB.",
+      },
+    ],
+    outcome:
+      "A complete agency workspace, live as a public demo with four role-based accounts and a nightly reset to fresh seed data.",
+  },
+  {
+    slug: "nimbus-finance",
+    title: "Nimbus Finance",
+    tagline: "A CFO dashboard for billing, payroll and GST — on the same data as the workspace.",
+    description:
+      "The finance half of the Nimbus suite: clients and monthly billing, GST-ready invoices with a custom designer, expenses, payroll with salary slips, GST and TDS compliance tracking, cash flow and reports. It reads the workspace's data directly, so projects become billable clients and team members become employees.",
+    category: ["Full Stack"],
+    stack: ["Next.js", "TypeScript", "Node.js", "Express", "MongoDB", "Docker"],
+    highlights: [
+      "Shares one database with the workspace: projects become clients, users become employees",
+      "GST invoices (intra and interstate) with TDS sections and a live invoice designer",
+      "Payroll with HRA, PF, ESI, PT and TDS, leave deductions and printable slips",
+      "Monthly GST and quarterly TDS filing trackers with reminders",
+    ],
+    image: "/projects/nimbus-finance.webp",
+    gallery: [
+      "/projects/nimbus-finance-1.webp",
+      "/projects/nimbus-finance-2.webp",
+      "/projects/nimbus-finance-3.webp",
+      "/projects/nimbus-finance-4.webp",
+    ],
+    video: "/projects/nimbus-finance.mp4",
+    demoVideo: "/projects/nimbus-finance-demo.mp4",
+    liveUrl: "https://nimbus-finance.dexploit.space",
+    repoUrl: "https://github.com/m-Afnan2018/nimbus-works",
+    featured: true,
+    year: 2026,
+    role: "Solo — design and full-stack build",
+    challenge:
+      "Finance usually runs in a separate system that drifts from the operations data. Clients, staff and services were already in the workspace, so the finance side had to use that data instead of copying it.",
+    approach: [
+      {
+        title: "One source of truth",
+        body: "Bridge models read the workspace's projects and users directly as clients and employees. Creating or editing a client in Finance creates or updates the matching workspace project, so the two apps always agree.",
+      },
+      {
+        title: "Invoices built for Indian tax",
+        body: "Intra-state and interstate GST, TDS sections, and an invoice designer with branding and a live preview of the final document.",
+      },
+      {
+        title: "Payroll and compliance",
+        body: "Salary components (HRA, PF, ESI, PT, TDS), leave deductions and printable salary slips, plus GST and TDS trackers that flag what's due.",
+      },
+      {
+        title: "Numbers you can act on",
+        body: "Revenue, profit and margin, receivables, overdue payments, cash flow, per-client profitability and exportable reports, across sister companies with their own ledgers.",
+      },
+    ],
+    outcome:
+      "A working finance back-office for the agency, live as a demo alongside the workspace it shares data with.",
+  },
   {
     slug: "studynotion",
     title: "StudyNotion",
