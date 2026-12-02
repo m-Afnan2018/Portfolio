@@ -28,12 +28,7 @@ export function DevExtras() {
       "color:#22C55E;font:12px monospace",
     );
 
-    // 2. tab-blur title
-    const original = document.title;
-    const onVis = () => {
-      document.title = document.visibilityState === "hidden" ? "// come back, the build isn't done" : original;
-    };
-    document.addEventListener("visibilitychange", onVis);
+    // 2. tab-blur title → handled site-wide by useAwayTitle (usePersonaMark)
 
     // 3. blinking-caret favicon (only while the tab is visible)
     let link = document.querySelector<HTMLLinkElement>("link[rel='icon'][data-anim]");
@@ -69,7 +64,6 @@ export function DevExtras() {
     window.addEventListener("keydown", onKey);
 
     return () => {
-      document.removeEventListener("visibilitychange", onVis);
       clearInterval(fav);
       window.removeEventListener("keydown", onKey);
     };

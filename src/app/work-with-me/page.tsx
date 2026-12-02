@@ -15,6 +15,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { profile } from "@/data/profile";
 import { clientsGraph, ldJson } from "@/lib/seo";
+import { getExperienceYears } from "@/lib/experienceYears";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { ClientMotion } from "@/components/clients/ClientMotion";
 import { ClientHero } from "@/components/clients/ClientHero";
@@ -99,7 +100,8 @@ function Heading({
   );
 }
 
-export default function WorkWithMePage() {
+export default async function WorkWithMePage() {
+  const years = await getExperienceYears();
   return (
     <>
       <script
@@ -153,7 +155,7 @@ export default function WorkWithMePage() {
       </header>
 
       <main id="cl-main">
-        <ClientHero />
+        <ClientHero years={years} />
 
         <ServiceRibbons />
 

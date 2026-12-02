@@ -26,7 +26,8 @@ export const clientsPage = {
 export const trustStats = [
   { value: "20+", label: "live client websites I manage today" },
   { value: "35%", label: "faster load times delivered at Ganesyx" },
-  { value: "2+ yrs", label: "building production software" },
+  // value is a fallback — the page fills in the live count from experience.ts
+  { id: "years", value: "2+ yrs", label: "building production software" },
   { value: "1", label: "point of contact, start to finish" },
 ];
 

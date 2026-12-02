@@ -15,6 +15,7 @@ import { profile } from "@/data/profile";
 import { setPersona } from "@/lib/persona";
 import { LiveClock } from "./CtaSection";
 import { Signature } from "@/components/brand/Signature";
+import { useYear } from "@/hooks/useYear";
 
 const PAGE = [
   ["#services", "Services"],
@@ -25,6 +26,7 @@ const PAGE = [
 ];
 
 export function ClosingFooter() {
+  const year = useYear();
   const root = useRef<HTMLElement>(null);
   const nameRef = useRef<HTMLParagraphElement>(null);
 
@@ -200,7 +202,7 @@ export function ClosingFooter() {
         <Signature current="client" className="border-t border-white/10 py-6 text-white" />
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 py-6 text-[13px] text-white/45">
           <span>
-            © 2026 {profile.name} · Freelance web development · {profile.location}
+            © {year} {profile.name} · Freelance web development · {profile.location}
           </span>
           <span className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-[#4ade80]" />

@@ -26,7 +26,8 @@ const parseStat = (v: string) => {
   return m ? ([Number(m[1]), m[2]] as const) : ([null, v] as const);
 };
 
-export function ClientHero() {
+/** `years` (from the server) replaces the "years building software" fallback */
+export function ClientHero({ years }: { years?: number }) {
   const root = useRef<HTMLElement>(null);
   const curtainRef = useRef<HTMLDivElement>(null);
 
@@ -295,7 +296,9 @@ export function ClientHero() {
             className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-white/10 pt-6 sm:grid-cols-4"
           >
             {trustStats.map((s, i) => {
-              const [num, suffix] = parseStat(s.value);
+              const [num, suffix] = parseStat(
+                "id" in s && s.id === "years" && years ? `${years}+ yrs` : s.value,
+              );
               return (
                 <div
                   key={s.label}

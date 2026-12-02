@@ -125,7 +125,6 @@ export function useSmoothScroll(reduced: boolean) {
     // Debounced and height-gated so pin-spacer changes can't loop.
     const ro = new ResizeObserver(() => {
       clearTimeout(roTimer);
-      clearInterval(remeasure);
       roTimer = setTimeout(() => {
         if (Math.abs(document.body.scrollHeight - lastHeight) > 4) ScrollTrigger.refresh();
       }, 250);
@@ -142,6 +141,7 @@ export function useSmoothScroll(reduced: boolean) {
       ScrollTrigger.removeEventListener("refresh", measure);
       ro.disconnect();
       clearTimeout(roTimer);
+      clearInterval(remeasure);
       lenisInstance?.destroy();
       lenisInstance = null;
     };
