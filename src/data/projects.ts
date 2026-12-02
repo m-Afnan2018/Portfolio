@@ -378,6 +378,10 @@ navigator.geolocation.getCurrentPosition(async ({ coords }) => {
     outcome:
       "A trustworthy online home for the foundation that turns visitors into volunteers and donors.",
   },
+  /* ── Placeholders, hidden until the real projects are ready (one per type:
+        SaaS dashboard, infra pipeline, Shopify theme, n8n automation).
+        To restore, remove this comment wrapper and fill in the TODOs.
+
   {
     // TODO: replace with a real project
     slug: "todo-saas-dashboard",
@@ -450,6 +454,7 @@ jobs:
     year: 2025,
     placeholder: true,
   },
+  ── end placeholders ── */
   {
     slug: "kontest",
     title: "Kontest",
