@@ -4,6 +4,7 @@ import { profile } from "@/data/profile";
 import { ldJson, rootGraph } from "@/lib/seo";
 import { themeScript } from "@/lib/themeScript";
 import { personaScript } from "@/lib/persona";
+import { GoogleTagManager } from "@/components/ui/GoogleTagManager";
 import { PulseAnalytics } from "@/components/ui/PulseAnalytics";
 import "@/styles/globals.css";
 
@@ -144,6 +145,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <PulseAnalytics />
+        <GoogleTagManager />
       </body>
     </html>
   );
