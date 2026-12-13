@@ -33,9 +33,7 @@ export function trackPointer() {
 /** the site's effective setting (OS preference + the status-bar toggle), set by useReducedMotionSync */
 const reducedMotion = () => {
   const motion = document.documentElement.dataset.motion;
-  return motion
-    ? motion === "reduced"
-    : matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return motion ? motion === "reduced" : matchMedia("(prefers-reduced-motion: reduce)").matches;
 };
 
 type Nav = { push: (href: string) => void; prefetch: (href: string) => void };

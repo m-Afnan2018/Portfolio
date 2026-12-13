@@ -94,11 +94,16 @@ export function useSmoothScroll(reduced: boolean) {
       const y = window.scrollY;
       const vh = window.innerHeight;
       const max = maxScroll;
-      const rawV = lenisInstance ? (lenisInstance.isScrolling ? lenisInstance.velocity : 0) : y - lastY;
+      const rawV = lenisInstance
+        ? lenisInstance.isScrolling
+          ? lenisInstance.velocity
+          : 0
+        : y - lastY;
       lastY = y;
       scrollState.y = y;
       scrollState.progress = clamp(y / max);
-      scrollState.velocity += (rawV - scrollState.velocity) * (1 - Math.exp(-Math.min(deltaMs, 250) / 100));
+      scrollState.velocity +=
+        (rawV - scrollState.velocity) * (1 - Math.exp(-Math.min(deltaMs, 250) / 100));
       if (Math.abs(scrollState.velocity) < 0.01) scrollState.velocity = 0;
       if (Math.abs(rawV) > 0.1) scrollState.direction = rawV > 0 ? 1 : -1;
       scrollState.scene = computeScene(y, ranges);

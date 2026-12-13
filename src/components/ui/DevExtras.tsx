@@ -15,12 +15,28 @@ const caretIcon = (on: boolean) =>
     }</svg>`,
   )}`;
 
-const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+const KONAMI = [
+  "ArrowUp",
+  "ArrowUp",
+  "ArrowDown",
+  "ArrowDown",
+  "ArrowLeft",
+  "ArrowRight",
+  "ArrowLeft",
+  "ArrowRight",
+  "b",
+  "a",
+];
 
 export function DevExtras() {
   useEffect(() => {
     // 1. console message for the curious
-    const art = ["   ___  ____               ", "  / _ |/ _/__  ___ ____    ", " / __ / _/ _ \\/ _ `/ _ \\   ", "/_/ |_/_//_//_/\\_,_/_//_/   "].join("\n");
+    const art = [
+      "   ___  ____               ",
+      "  / _ |/ _/__  ___ ____    ",
+      " / __ / _/ _ \\/ _ `/ _ \\   ",
+      "/_/ |_/_//_//_/\\_,_/_//_/   ",
+    ].join("\n");
     console.log(`%c${art}`, "color:#22D3EE;font-family:monospace;font-size:12px");
     console.log(
       `%cHey, fellow dev 👋  You opened DevTools — we'll get along.\n%cHiring? ${profile.email}  ·  press \` for a terminal, or ⌘K.`,

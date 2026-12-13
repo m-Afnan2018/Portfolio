@@ -258,9 +258,7 @@ export function ClientHero({ years }: { years?: number }) {
 
               {/* CSS entrances (not GSAP): this copy is the page's main content, so it
                   starts rising the moment the page paints instead of after hydration */}
-              <p
-                className="cl-rise mt-8 max-w-[34rem] text-[clamp(1.02rem,1.35vw,1.15rem)] leading-relaxed text-white/65 [--d:0.55s]"
-              >
+              <p className="cl-rise mt-8 max-w-[34rem] text-[clamp(1.02rem,1.35vw,1.15rem)] leading-relaxed text-white/65 [--d:0.55s]">
                 {clientsPage.intro}
               </p>
               <div className="cl-rise mt-9 flex flex-wrap items-center gap-3 [--d:0.65s]">

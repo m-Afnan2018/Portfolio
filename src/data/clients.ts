@@ -45,16 +45,26 @@ export const services: Service[] = [
   {
     id: "apps",
     title: "Web applications",
-    summary: "Dashboards, client portals and SaaS products — with login, user roles and online payments built in.",
-    includes: ["Secure login & user roles", "Payment gateway integration", "Admin dashboard for your team"],
+    summary:
+      "Dashboards, client portals and SaaS products — with login, user roles and online payments built in.",
+    includes: [
+      "Secure login & user roles",
+      "Payment gateway integration",
+      "Admin dashboard for your team",
+    ],
     timeline: "4–10 weeks",
     stack: "Next.js · Node.js · MongoDB",
   },
   {
     id: "stores",
     title: "Online stores",
-    summary: "Custom Shopify themes and store improvements that look like your brand and load fast.",
-    includes: ["Custom Shopify 2.0 theme", "Product & collection page design", "Speed and checkout fixes"],
+    summary:
+      "Custom Shopify themes and store improvements that look like your brand and load fast.",
+    includes: [
+      "Custom Shopify 2.0 theme",
+      "Product & collection page design",
+      "Speed and checkout fixes",
+    ],
     timeline: "2–5 weeks",
     stack: "Shopify · Liquid",
   },
@@ -62,7 +72,11 @@ export const services: Service[] = [
     id: "websites",
     title: "Business websites",
     summary: "Fast, mobile-friendly sites your team can update without calling a developer.",
-    includes: ["Easy editing for your team", "Mobile-first, SEO-ready pages", "Contact forms & analytics"],
+    includes: [
+      "Easy editing for your team",
+      "Mobile-first, SEO-ready pages",
+      "Contact forms & analytics",
+    ],
     timeline: "1–3 weeks",
     stack: "WordPress · Next.js",
   },
@@ -70,7 +84,11 @@ export const services: Service[] = [
     id: "hosting",
     title: "Hosting & deployment",
     summary: "I set up and run your server so your site stays fast, secure and online.",
-    includes: ["AWS or VPS server setup", "Free SSL that renews itself", "One-click, automatic deploys"],
+    includes: [
+      "AWS or VPS server setup",
+      "Free SSL that renews itself",
+      "One-click, automatic deploys",
+    ],
     timeline: "About 1 week",
     stack: "Docker · Nginx · AWS",
   },
@@ -78,7 +96,11 @@ export const services: Service[] = [
     id: "automation",
     title: "Automation & AI",
     summary: "Workflows that connect your tools and take repetitive work off your team's plate.",
-    includes: ["Connect CRM, sheets & email", "Scheduled reports and alerts", "AI-assisted content & support flows"],
+    includes: [
+      "Connect CRM, sheets & email",
+      "Scheduled reports and alerts",
+      "AI-assisted content & support flows",
+    ],
     timeline: "1–3 weeks",
     stack: "n8n · AI tools",
   },
@@ -86,7 +108,11 @@ export const services: Service[] = [
     id: "care",
     title: "Care & maintenance",
     summary: "A monthly plan so updates, backups and small changes are simply handled.",
-    includes: ["Security & software updates", "Backups and uptime checks", "Small content changes each month"],
+    includes: [
+      "Security & software updates",
+      "Backups and uptime checks",
+      "Small content changes each month",
+    ],
     timeline: "Monthly",
     stack: "Any stack I build or inherit",
   },
@@ -94,10 +120,22 @@ export const services: Service[] = [
 
 /** why a business should pick a freelancer like you */
 export const reasons = [
-  { title: "One person, whole project", body: "Design, code and server under one roof — no finger-pointing between agencies." },
-  { title: "You own everything", body: "Code, domain and hosting accounts stay in your name. Full handover, no lock-in." },
-  { title: "Proven in production", body: "I run 20+ live client sites today, so launch day is routine, not a gamble." },
-  { title: "You always know where it stands", body: "A live preview link from week one and a short progress update every week." },
+  {
+    title: "One person, whole project",
+    body: "Design, code and server under one roof — no finger-pointing between agencies.",
+  },
+  {
+    title: "You own everything",
+    body: "Code, domain and hosting accounts stay in your name. Full handover, no lock-in.",
+  },
+  {
+    title: "Proven in production",
+    body: "I run 20+ live client sites today, so launch day is routine, not a gamble.",
+  },
+  {
+    title: "You always know where it stands",
+    body: "A live preview link from week one and a short progress update every week.",
+  },
 ];
 
 /**
@@ -126,11 +164,26 @@ export const agencyVsMe = {
 
 /** TODO: confirm these steps match how you work */
 export const process = [
-  { title: "Free intro call", body: "20 minutes to understand your goals, audience and deadline. No obligation." },
-  { title: "Clear proposal", body: "Fixed scope, timeline and quote in writing — usually within two working days." },
-  { title: "Design & build", body: "You watch it come together on a live preview link, with weekly check-ins." },
-  { title: "Launch", body: "I deploy, connect your domain, set up SSL and analytics, and walk you through it." },
-  { title: "Support", body: "A free fix window after launch, then an optional care plan if you want one." },
+  {
+    title: "Free intro call",
+    body: "20 minutes to understand your goals, audience and deadline. No obligation.",
+  },
+  {
+    title: "Clear proposal",
+    body: "Fixed scope, timeline and quote in writing — usually within two working days.",
+  },
+  {
+    title: "Design & build",
+    body: "You watch it come together on a live preview link, with weekly check-ins.",
+  },
+  {
+    title: "Launch",
+    body: "I deploy, connect your domain, set up SSL and analytics, and walk you through it.",
+  },
+  {
+    title: "Support",
+    body: "A free fix window after launch, then an optional care plan if you want one.",
+  },
 ];
 
 export interface CaseStudy {
@@ -160,8 +213,10 @@ export const caseStudies: CaseStudy[] = [
     client: "Ganesyx",
     industry: "Production platform · performance",
     title: "Made a live platform 35% faster to load",
-    problem: "A production web platform was loading slower than it should — and slow pages quietly lose visitors.",
-    solution: "Profiled the Next.js front end, the Node.js API and the MongoDB queries behind it, then optimised each layer.",
+    problem:
+      "A production web platform was loading slower than it should — and slow pages quietly lose visitors.",
+    solution:
+      "Profiled the Next.js front end, the Node.js API and the MongoDB queries behind it, then optimised each layer.",
     result: "35% faster load time across the platform.",
     services: ["Web applications", "Performance"],
     metric: { value: 35, suffix: "%", label: "faster load time" },
@@ -171,8 +226,10 @@ export const caseStudies: CaseStudy[] = [
     client: "Ganesyx",
     industry: "Infrastructure · hosting",
     title: "One secure, auto-deploying home for 20+ client sites",
-    problem: "Many client websites need to stay fast, secure and updated without someone babysitting each server.",
-    solution: "Run Docker + Nginx infrastructure with CI/CD pipelines, so every update ships through the same reviewed, automatic path.",
+    problem:
+      "Many client websites need to stay fast, secure and updated without someone babysitting each server.",
+    solution:
+      "Run Docker + Nginx infrastructure with CI/CD pipelines, so every update ships through the same reviewed, automatic path.",
     result: "20+ client sites managed on one consistent, automated setup.",
     services: ["Hosting & deployment", "Care & maintenance"],
     metric: { value: 20, suffix: "+", label: "client sites managed" },
@@ -182,8 +239,10 @@ export const caseStudies: CaseStudy[] = [
     client: "Ganesyx",
     industry: "Production systems · accounts & payments",
     title: "Logins, user roles and online payments — shipped to production",
-    problem: "Production apps needed secure sign-in, different access for different people, and a way to take payments.",
-    solution: "Implemented authentication, role-based access control and payment-gateway integrations end to end.",
+    problem:
+      "Production apps needed secure sign-in, different access for different people, and a way to take payments.",
+    solution:
+      "Implemented authentication, role-based access control and payment-gateway integrations end to end.",
     result: "Secure accounts, per-role access and online payments running in production.",
     services: ["Web applications"],
     metric: { value: 3, suffix: "", label: "core flows: sign-in, roles, payments" },
@@ -192,14 +251,15 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 /** placeholder testimonials are never rendered — the section appears once a real one exists */
-export const testimonials: { quote: string; name: string; role: string; placeholder?: boolean }[] = [
-  {
-    quote: "TODO: a short quote from a happy client or manager.",
-    name: "TODO: Name",
-    role: "TODO: Role, Company",
-    placeholder: true,
-  },
-];
+export const testimonials: { quote: string; name: string; role: string; placeholder?: boolean }[] =
+  [
+    {
+      quote: "TODO: a short quote from a happy client or manager.",
+      name: "TODO: Name",
+      role: "TODO: Role, Company",
+      placeholder: true,
+    },
+  ];
 
 /**
  * Website packages — from "Website Packages & Pricing" (Oct 2026). One-time
@@ -280,13 +340,23 @@ export const packages: {
 ];
 
 /** the "at a glance" comparison — true / false render as ✓ / —, strings as text */
-export const packageCompare: { feature: string; values: [string | boolean, string | boolean, string | boolean] }[] = [
+export const packageCompare: {
+  feature: string;
+  values: [string | boolean, string | boolean, string | boolean];
+}[] = [
   { feature: "Pages", values: ["8", "12–15 (15 included)", "20+ (25 included)"] },
   { feature: "Custom design, mobile responsive", values: [true, true, "✓ + premium animations"] },
   { feature: "Contact / enquiry form", values: [true, true, "✓ + custom form builder"] },
   { feature: "Social media links and feeds", values: [true, true, true] },
   { feature: "SEO", values: ["Basic", "Basic + per-post", "Advanced + schema markup"] },
-  { feature: "Content management", values: ["Updates done by me", "Admin panel: gallery, news, events, press", "Complete CMS: every page, section, menu"] },
+  {
+    feature: "Content management",
+    values: [
+      "Updates done by me",
+      "Admin panel: gallery, news, events, press",
+      "Complete CMS: every page, section, menu",
+    ],
+  },
   { feature: "Create new pages yourself", values: [false, false, true] },
   { feature: "Visitor analytics dashboard", values: [false, false, true] },
   { feature: "Live “people online now”", values: [false, false, true] },
@@ -294,14 +364,29 @@ export const packageCompare: { feature: string; values: [string | boolean, strin
   { feature: "Newsletter & engagement modules", values: [false, false, true] },
   { feature: "Admin users and roles", values: ["—", "1 admin", "Unlimited, role-based"] },
   { feature: "Free support after launch", values: ["1 month", "2 months", "3 months"] },
-  { feature: "Delivery time", values: ["10–15 working days", "25–30 working days", "45–60 working days"] },
+  {
+    feature: "Delivery time",
+    values: ["10–15 working days", "25–30 working days", "45–60 working days"],
+  },
   { feature: "Design revision rounds", values: ["2", "3", "4"] },
 ];
 
 /** one-time add-ons; `inPremium` ones are already part of the Premium package */
-export const addOns: { id: string; name: string; price: number; unit?: string; inPremium?: boolean }[] = [
+export const addOns: {
+  id: string;
+  name: string;
+  price: number;
+  unit?: string;
+  inPremium?: boolean;
+}[] = [
   { id: "bilingual", name: "Two languages (e.g. Hindi + English)", price: 12000 },
-  { id: "page", name: "Extra page beyond the package", price: 2000, unit: "per page", inPremium: true },
+  {
+    id: "page",
+    name: "Extra page beyond the package",
+    price: 2000,
+    unit: "per page",
+    inPremium: true,
+  },
   { id: "blog", name: "Blog / articles section", price: 4000, inPremium: true },
   { id: "tickets", name: "Complaint / ticket system with tracking", price: 6000, inPremium: true },
   { id: "testimonials", name: "Testimonials section", price: 2500, inPremium: true },
@@ -319,7 +404,10 @@ export const paymentSchedule = [
 ];
 
 /** yearly running costs, paid separately (approximate) */
-export const runningCosts: Record<PackageId, { domain: string; hosting: number; maintenance: number }> = {
+export const runningCosts: Record<
+  PackageId,
+  { domain: string; hosting: number; maintenance: number }
+> = {
   basic: { domain: "₹800–1,200", hosting: 4000, maintenance: 5000 },
   standard: { domain: "₹800–1,200", hosting: 6000, maintenance: 7000 },
   premium: { domain: "₹800–1,200", hosting: 10000, maintenance: 12000 },
@@ -386,7 +474,10 @@ export const heroLive = {
 
 /** copy for the "watch a website get built" sequence (illustration only) */
 export const buildDemo = {
-  brief: { title: "Project brief", items: ["More enquiries from Google", "Looks great on phones", "Easy for my team to update"] },
+  brief: {
+    title: "Project brief",
+    items: ["More enquiries from Google", "Looks great on phones", "Easy for my team to update"],
+  },
   domain: "https://yourbusiness.com",
   siteName: "yourbusiness",
   siteHeadline: ["Grow your", "business online"],
@@ -394,7 +485,7 @@ export const buildDemo = {
     "export default function Home() {",
     "  const leads = useEnquiries();",
     "  return (",
-    "    <Hero cta=\"Book a visit\" />",
+    '    <Hero cta="Book a visit" />',
     "    <Services items={leads.top} />",
     "  );",
     "}",
@@ -408,7 +499,12 @@ export const buildDemo = {
  * around it. Illustrative; the day numbers are a typical small-site timeline.
  */
 export const buildMoments = [
-  { word: "Brief", day: 1, left: "We need more enquiries from Google 🙏", right: "Got it — call at 4pm?" },
+  {
+    word: "Brief",
+    day: 1,
+    left: "We need more enquiries from Google 🙏",
+    right: "Got it — call at 4pm?",
+  },
   { word: "Proposal", day: 3, left: "Fixed quote · 3 weeks · 2 revisions", right: "Approved ✓" },
   { word: "Build", day: 17, left: "Preview: yourbusiness.vercel.app", right: "Logo a bit bigger?" },
   { word: "Launch", day: 21, left: "First enquiry in 2 hours 🎉", right: "Performance 98" },
@@ -416,6 +512,20 @@ export const buildMoments = [
 ];
 
 /** words for the big scrolling band */
-export const marqueeWords = ["Web apps", "Online stores", "Business websites", "Hosting", "Automation", "Care plans"];
+export const marqueeWords = [
+  "Web apps",
+  "Online stores",
+  "Business websites",
+  "Hosting",
+  "Automation",
+  "Care plans",
+];
 /** the back tape of the crossing ribbons under the hero — outcomes, not services */
-export const ribbonPromises = ["Fast", "Secure", "Mobile-first", "SEO-ready", "Easy to edit", "Always online"];
+export const ribbonPromises = [
+  "Fast",
+  "Secure",
+  "Mobile-first",
+  "SEO-ready",
+  "Easy to edit",
+  "Always online",
+];
