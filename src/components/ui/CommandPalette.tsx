@@ -10,6 +10,7 @@ import { toast, useScrollStore } from "@/hooks/useScrollStore";
 import { scrollToId } from "@/hooks/useLenis";
 import { toggleTheme } from "@/lib/theme";
 import { ease } from "@/lib/motion";
+import { trackEvent } from "@/lib/pulse";
 import { Icon } from "./Icon";
 
 /** ⌘K / Ctrl+K command palette. */
@@ -98,7 +99,10 @@ export function CommandPalette() {
                   <Command.Item value="toggle theme light dark blueprint" onSelect={run(() => toggleTheme())} className={item}>
                     <Icon name="sun" size={14} /> toggle theme
                   </Command.Item>
-                  <Command.Item value="download resume pdf cv" onSelect={run(() => window.open(profile.resume, "_blank"))} className={item}>
+                  <Command.Item value="download resume pdf cv" onSelect={run(() => {
+                      trackEvent("resume_download", { file: profile.resume.slice(1), from: "command-palette" });
+                      window.open(profile.resume, "_blank");
+                    })} className={item}>
                     <Icon name="download" size={14} /> download resume.pdf
                   </Command.Item>
                   <Command.Item value="recruiter brief hr hiring quick view" onSelect={run(() => set({ checkout: "hr" }))} className={item}>

@@ -4,6 +4,7 @@ import { profile } from "@/data/profile";
 import { ldJson, rootGraph } from "@/lib/seo";
 import { themeScript } from "@/lib/themeScript";
 import { personaScript } from "@/lib/persona";
+import { PulseAnalytics } from "@/components/ui/PulseAnalytics";
 import "@/styles/globals.css";
 
 // next/font self-hosts these at build time — no runtime request to Google.
@@ -140,7 +141,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: ldJson(rootGraph()) }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <PulseAnalytics />
+      </body>
     </html>
   );
 }

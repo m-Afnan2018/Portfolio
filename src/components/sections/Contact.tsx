@@ -10,6 +10,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { contactSchema, type ContactInput } from "@/lib/contactSchema";
 import { sendContact } from "@/app/actions/contact";
+import { trackEvent } from "@/lib/pulse";
 import { profile } from "@/data/profile";
 import { copy } from "@/data/copy";
 import { scrollState, toast } from "@/hooks/useScrollStore";
@@ -52,6 +53,7 @@ export function Contact() {
           { kind: "out", text: `> I'll reply to ${data.email} soon.` },
         ]);
         scrollState.pulse = 1;
+        trackEvent("contact_submit");
         setSent(true);
         reset();
       } else {
