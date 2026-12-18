@@ -144,7 +144,13 @@ export function Skills() {
     <section ref={root} id="skills" data-scene="3" aria-labelledby="skills-title" className="relative">
       <div ref={pin} className="relative flex min-h-screen flex-col px-[5vw] pb-12 pt-24 lg:min-h-screen lg:pl-[calc(5vw+60px)] xl:pr-[calc(5vw+56px)]">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading id="skills-title" eyebrow={copy.skills.eyebrow} parts={copy.skills.title} />
+          {/* "dependencies" is one ~7.3em word: 11.5vw on phones so it fits, 7.4vw on desktop so it clears the sphere */}
+          <SectionHeading
+            id="skills-title"
+            eyebrow={copy.skills.eyebrow}
+            parts={copy.skills.title}
+            titleClassName="!text-[length:min(11.5vw,max(3rem,7.4vw),10rem)]"
+          />
           <p className="t-label hidden md:block">{copy.skills.hint}</p>
         </div>
         <div className="mt-10 grid flex-1 gap-8 lg:min-h-0 lg:grid-cols-12">

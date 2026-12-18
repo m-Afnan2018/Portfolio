@@ -230,6 +230,10 @@ html:has(.cl-root) {
   padding-bottom: 0.14em;
   margin-bottom: -0.14em;
 }
+/* a word's characters stay on one line: headings wrap between words only */
+.split-word {
+  white-space: nowrap;
+}
 
 /* ─── surfaces ───────────────────────────────────────────────────────────── */
 .glass {

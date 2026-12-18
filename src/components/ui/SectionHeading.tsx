@@ -38,11 +38,25 @@ function InlineTerm() {
   );
 }
 
+const partClass = (p: TitlePart) => cn(p.outline && "t-outline", p.accent && "text-primary");
+
+/** Splits title parts into words: a `join` part sticks to the one before it. */
+function groupParts(parts: TitlePart[]): TitlePart[][] {
+  const groups: TitlePart[][] = [];
+  for (const p of parts) {
+    if (p.join && groups.length) groups[groups.length - 1].push(p);
+    else groups.push([p]);
+  }
+  return groups;
+}
+
 interface Props {
   id: string;
   eyebrow: string;
   parts: TitlePart[];
   className?: string;
+  /** extra classes for the <h2>, e.g. a smaller size in a narrow column */
+  titleClassName?: string;
   size?: "section" | "display";
 }
 
@@ -50,7 +64,7 @@ interface Props {
  * Section heading: a `// 0x. name` eyebrow that compiles in from glyphs, and
  * an editorial-scale title whose characters slide up out of masked lines.
  */
-export function SectionHeading({ id, eyebrow, parts, className, size = "section" }: Props) {
+export function SectionHeading({ id, eyebrow, parts, className, titleClassName, size = "section" }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotionFlag();
 
@@ -59,9 +73,11 @@ export function SectionHeading({ id, eyebrow, parts, className, size = "section"
       if (reduced) return;
       const targets = ref.current!.querySelectorAll<HTMLElement>("[data-split]");
       const split = SplitText.create(targets, {
-        type: "lines,chars",
+        // "words" keeps each word in one box, so a line never breaks mid-word
+        type: "lines,words,chars",
         mask: "lines",
         linesClass: "split-line",
+        wordsClass: "split-word",
         autoSplit: true,
         onSplit: (self) =>
           gsap.from(self.chars, {
@@ -81,18 +97,28 @@ export function SectionHeading({ id, eyebrow, parts, className, size = "section"
   return (
     <div ref={ref} className={cn("relative", className)}>
       <ScrambleText text={eyebrow} className="t-label mb-5 block text-primary" />
-      <h2 id={id} className={size === "display" ? "t-display" : "t-section"}>
-        {parts.map((p, i) => (
-          <span key={i} className={p.inline ? "inline-block whitespace-nowrap" : "inline"}>
-            <span data-split className={cn(p.outline && "t-outline", p.accent && "text-primary")}>
-              {p.text}
+      <h2 id={id} className={cn(size === "display" ? "t-display" : "t-section", titleClassName)}>
+        {groupParts(parts).map((group, g, groups) => {
+          const last = group[group.length - 1];
+          return (
+            <span key={g} className={last.inline ? "inline-block whitespace-nowrap" : "inline"}>
+              {/* joined parts share one split element, so they stay one word on one line */}
+              <span data-split className={group.length === 1 ? partClass(last) : undefined}>
+                {group.length === 1
+                  ? last.text
+                  : group.map((p, i) => (
+                      <span key={i} className={partClass(p)}>
+                        {p.text}
+                      </span>
+                    ))}
+              </span>
+              {last.inline === "cube" && <InlineCube />}
+              {last.inline === "caret" && <span aria-hidden className="caret ml-[0.08em] !h-[0.75em] !w-[0.32em]" />}
+              {last.inline === "term" && <InlineTerm />}
+              {g < groups.length - 1 && " "}
             </span>
-            {p.inline === "cube" && <InlineCube />}
-            {p.inline === "caret" && <span aria-hidden className="caret ml-[0.08em] !h-[0.75em] !w-[0.32em]" />}
-            {p.inline === "term" && <InlineTerm />}
-            {i < parts.length - 1 && " "}
-          </span>
-        ))}
+          );
+        })}
       </h2>
     </div>
   );

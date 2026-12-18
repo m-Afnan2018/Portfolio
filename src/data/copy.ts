@@ -1,6 +1,13 @@
 /** UI copy — section headings, labels and microcopy. */
 
-export type TitlePart = { text: string; outline?: boolean; accent?: boolean; inline?: "cube" | "caret" | "term" };
+export type TitlePart = {
+  text: string;
+  outline?: boolean;
+  accent?: boolean;
+  inline?: "cube" | "caret" | "term";
+  /** attach to the previous part with no space, as one unbreakable word ("dependen" + "cies") */
+  join?: boolean;
+};
 
 export const copy = {
   hero: {
@@ -17,7 +24,7 @@ export const copy = {
   },
   skills: {
     eyebrow: "// 03. skills",
-    title: [{ text: "dependen" }, { text: "cies", outline: true }] as TitlePart[],
+    title: [{ text: "dependen" }, { text: "cies", outline: true, join: true }] as TitlePart[],
     hint: "drag the sphere · hover a package",
     file: "package.json",
   },

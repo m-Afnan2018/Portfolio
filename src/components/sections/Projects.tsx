@@ -155,7 +155,13 @@ export function Projects({ snippets }: { snippets: Record<string, string> }) {
         >
           {/* desktop: the heading is the first "slide" of the horizontal track */}
           <div className="hidden w-[34vw] shrink-0 flex-col justify-between self-stretch lg:flex">
-            <SectionHeading id="projects-title" eyebrow={copy.projects.eyebrow} parts={copy.projects.title} />
+            {/* the column is 34vw, so the title is sized to keep "Selected" on one line */}
+            <SectionHeading
+              id="projects-title"
+              eyebrow={copy.projects.eyebrow}
+              parts={copy.projects.title}
+              titleClassName="!text-[length:clamp(3rem,7.4vw,10rem)]"
+            />
             <p className="t-label flex items-center gap-2">
               {copy.projects.hint} <Icon name="arrow" size={12} />
             </p>
