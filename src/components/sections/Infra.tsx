@@ -106,6 +106,7 @@ export function Infra({ filesHtml }: { filesHtml: string[] }) {
             eyebrow={copy.infra.eyebrow}
             parts={copy.infra.title}
             className="lg:col-span-7"
+            titleClassName="!text-[length:clamp(2.5rem,11vw,6rem)] lg:!text-[length:clamp(3rem,min(6vw,14vh),8.5rem)]"
           />
           <p className="t-body glass self-end rounded-[8px] p-5 lg:col-span-4 lg:col-start-9">
             {copy.infra.lead}

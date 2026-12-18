@@ -44,7 +44,8 @@ export const copy = {
   },
   infra: {
     eyebrow: "// 06. infra",
-    title: [{ text: "push" }, { text: "→ prod", outline: true }] as TitlePart[],
+    // one heading line ("push → prod"), so the pinned stage fits one screen
+    title: [{ text: "push" }, { text: " → prod", outline: true, join: true }] as TitlePart[],
     lead: "Every client site I run ships through the same boring, reliable pipeline. Boring is the feature.",
   },
   achievements: {
