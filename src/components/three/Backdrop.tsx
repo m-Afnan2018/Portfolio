@@ -37,6 +37,7 @@ export function Backdrop({ palette }: { palette: ScenePalette }) {
             float g = smoothstep(0.9, 0.0, distance(vUv, vec2(0.72, 0.55)));
             c += uGlow * g * 0.06;
             gl_FragColor = vec4(c, 1.0);
+            #include <colorspace_fragment>
           }`,
       }),
     [],

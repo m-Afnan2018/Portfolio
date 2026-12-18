@@ -94,7 +94,7 @@ void main() {
 
   float size = uSize * (0.55 + aRand.w * 0.9) * (1.0 + uPulse * 0.25);
   size *= 1.0 + abs(uVelocity) * 0.2;
-  gl_PointSize = size * uPixelRatio * (8.0 / -mvPosition.z);
+  gl_PointSize = size * uPixelRatio * (8.0 / max(-mvPosition.z, 0.5));
 
   // colour: cyan ↔ violet mix with a few green "terminal" sparks
   vec3 col = mix(uColorA, uColorB, smoothstep(0.2, 1.0, aRand.y + pos.y * 0.08));

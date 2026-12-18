@@ -14,4 +14,7 @@ void main() {
   vec3 col = vColor * (core + hot * 0.8 * uAdditive);
   float a = mix(smoothstep(0.5, 0.25, d), core, uAdditive) * vAlpha * uOpacity;
   gl_FragColor = vec4(col, a);
+  // linear → screen colour space; a no-op when rendering into the bloom buffer.
+  // Without it, the no-bloom path (low-tier GPUs) showed raw linear values: near-black.
+  #include <colorspace_fragment>
 }

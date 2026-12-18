@@ -27,7 +27,7 @@ import {
 } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Project } from "@/data/projects";
 import { useReducedMotionSync } from "@/hooks/useReducedMotion";
 import { useSmoothScroll } from "@/hooks/useLenis";
@@ -55,6 +55,10 @@ export function CaseStudy({ project, next, index, total, codeHtml }: Props) {
   useSmoothScroll(reduced);
   useAwayTitle(`👀 ${project.title} — still here`);
   const [leaving, setLeaving] = useState(false);
+  // Next keeps this page alive in <Activity> after we leave it. Without a reset,
+  // revisiting the same case showed it still "sunk away" (faded out) and both
+  // Escape and the back button did nothing, because `leaving` was still true.
+  useLayoutEffect(() => () => setLeaving(false), []);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
 

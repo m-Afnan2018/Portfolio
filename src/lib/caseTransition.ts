@@ -10,6 +10,7 @@
  * page unmounting and the new one mounting.
  */
 import { projects } from "@/data/projects";
+import { rememberReturnScroll } from "@/hooks/useLenis";
 
 const VEIL = "cs-veil";
 const ease = "cubic-bezier(0.76, 0, 0.24, 1)";
@@ -45,6 +46,7 @@ export function openCase(slug: string, router: Nav) {
   try {
     sessionStorage.setItem("cs-from", location.pathname + location.hash);
   } catch {}
+  rememberReturnScroll();
   router.prefetch(href);
   if (reducedMotion()) {
     router.push(href);

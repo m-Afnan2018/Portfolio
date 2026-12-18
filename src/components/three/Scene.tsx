@@ -51,10 +51,10 @@ export default function Scene() {
   const count = lowTier ? 4200 : 12000;
   // Adaptive quality: detect-gpu rates many laptop iGPUs "high", but they can't
   // hold 60 fps at full DPR with bloom. Start at the top and step the pixel
-  // ratio down while frames drop; if it still can't keep up, drop the effects.
+  // ratio down while frames drop. Only the resolution adapts: switching the
+  // effects off mid-scroll changed the whole look (the teal haze vanished).
   const maxDpr = lowTier ? 1.25 : 1.5;
   const [quality, setQuality] = useState(1);
-  const [effects, setEffects] = useState(true);
   const palette = useMemo(() => scenePalette(theme), [theme]);
 
   useEffect(() => {
@@ -82,6 +82,7 @@ export default function Scene() {
       frameloop={visible && !leaving ? "always" : "never"}
       dpr={[1, 1 + (maxDpr - 1) * quality]}
       camera={{ position: [0, 0, 8], fov: 40, near: 0.1, far: 100 }}
+      flat
       gl={{ antialias: false, alpha: false, powerPreference: "high-performance", stencil: false }}
       style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none" }}
     >
@@ -89,17 +90,13 @@ export default function Scene() {
         factor={1}
         flipflops={3}
         onChange={({ factor }) => setQuality(Math.round(factor * 10) / 10)}
-        onDecline={({ factor }) => factor < 0.5 && setEffects(false)}
-        onFallback={() => {
-          setQuality(0);
-          setEffects(false);
-        }}
+        onFallback={() => setQuality(0)}
       />
       <color attach="background" args={[palette.bg]} />
       <Backdrop palette={palette} />
       <Core count={count} palette={palette} isMobile={isMobile || stacked} reduced={reduced} lowTier={lowTier} />
       <CameraRig reduced={reduced} />
-      {!lowTier && effects && <Effects dark={palette.additive} />}
+      {!lowTier && <Effects dark={palette.additive} />}
       <ReadyReporter />
     </Canvas>
   );

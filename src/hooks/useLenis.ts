@@ -20,6 +20,38 @@ export function scrollToId(id: string, immediate = false) {
   }
 }
 
+/*
+ * Coming back from a case study. Next keeps visited pages alive in React
+ * <Activity> (cacheComponents), but hidden ones are display:none, so the
+ * window scroll collapses to 0 and the visitor landed at the top of the page.
+ * openCase() remembers where they were; the page restores it once its pins
+ * are rebuilt (useSmoothScroll re-runs whenever Activity shows the page).
+ */
+const RETURN_KEY = "cs-return";
+const RETURN_TTL = 30 * 60 * 1000;
+
+export function rememberReturnScroll() {
+  try {
+    sessionStorage.setItem(RETURN_KEY, JSON.stringify({ path: location.pathname, y: Math.round(window.scrollY), t: Date.now() }));
+  } catch {}
+}
+
+function restoreReturnScroll() {
+  try {
+    const raw = sessionStorage.getItem(RETURN_KEY);
+    if (!raw) return;
+    const { path, y, t } = JSON.parse(raw) as { path: string; y: number; t: number };
+    if (path !== location.pathname) return; // not the page we left (a case page re-running this hook)
+    sessionStorage.removeItem(RETURN_KEY);
+    // an explicit #anchor (e.g. /#projects) or an old note wins over the saved spot
+    if (location.hash || Date.now() - t > RETURN_TTL) return;
+    const go = () => (lenisInstance ? lenisInstance.scrollTo(y, { immediate: true, force: true }) : window.scrollTo(0, y));
+    go();
+    // Next settles its own scroll after the navigation commits: land again after that
+    requestAnimationFrame(() => requestAnimationFrame(go));
+  } catch {}
+}
+
 interface Range {
   id: string;
   scene: number;
@@ -143,6 +175,7 @@ export function useSmoothScroll(reduced: boolean) {
     ro.observe(document.body);
     measure();
     ScrollTrigger.refresh();
+    restoreReturnScroll();
     // Pins can be created/re-created after mount (e.g. when the mobile/GPU
     // flags resolve) without a global refresh event — re-measure cheaply.
     // (skipped while scrolling: the reads force a layout, which stutters a scroll)

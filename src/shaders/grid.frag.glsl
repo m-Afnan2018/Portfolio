@@ -15,4 +15,5 @@ void main() {
   float l = gridLine(p, 0.5) * 0.9 + gridLine(p, 2.0) * 0.18;
   float fade = smoothstep(18.0, 2.0, length(vWorld.xz)) * smoothstep(-14.0, -2.0, vWorld.z - 2.0);
   gl_FragColor = vec4(uColor, l * fade * uOpacity);
+  #include <colorspace_fragment>
 }
