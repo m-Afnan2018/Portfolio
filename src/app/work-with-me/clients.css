@@ -12,6 +12,85 @@ html:has(.cl-root) body {
   background: #ffffff;
 }
 
+/* Scrollbar: a glossy build-blue pill that takes the tone of the band under
+   the middle of the screen. ClientMotion sets html[data-cl-tone]: deep blue
+   on paper, sky on the dark ink sections, white on the blue CTA. Inner
+   scrollers (the FAQ list) get the same pill, slimmer. Firefox gets the plain
+   colours. (Rules are written for html's descendants too: the viewport bar
+   ignores html::-webkit-scrollbar-thumb in Chrome.) */
+html:has(.cl-root) {
+  --cl-sb-track: #f3f6fb;
+  --cl-sb-edge: #e2e8f0;
+  --cl-sb-a: #1d4ed8;
+  --cl-sb-b: #2563eb;
+  --cl-sb-hover-a: #1e40af;
+  --cl-sb-hover-b: #1d4ed8;
+}
+html:has(.cl-root)[data-cl-tone="dark"] {
+  --cl-sb-track: #0b1120;
+  --cl-sb-edge: #1e293b;
+  --cl-sb-a: #38bdf8;
+  --cl-sb-b: #2563eb;
+  --cl-sb-hover-a: #7dd3fc;
+  --cl-sb-hover-b: #38bdf8;
+}
+html:has(.cl-root)[data-cl-tone="blue"] {
+  --cl-sb-track: #1d4ed8;
+  --cl-sb-edge: #2563eb;
+  --cl-sb-a: #ffffff;
+  --cl-sb-b: #bfdbfe;
+  --cl-sb-hover-a: #ffffff;
+  --cl-sb-hover-b: #ffffff;
+}
+@supports not selector(::-webkit-scrollbar) {
+  html:has(.cl-root) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--cl-sb-b) var(--cl-sb-track);
+  }
+}
+html:has(.cl-root)::-webkit-scrollbar,
+html:has(.cl-root) ::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+  background: var(--cl-sb-track);
+}
+html:has(.cl-root)::-webkit-scrollbar-track,
+html:has(.cl-root) ::-webkit-scrollbar-track {
+  background: transparent;
+  box-shadow: inset 1px 0 0 var(--cl-sb-edge);
+}
+html:has(.cl-root)::-webkit-scrollbar-thumb,
+html:has(.cl-root) ::-webkit-scrollbar-thumb {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, var(--cl-sb-a), var(--cl-sb-b));
+  background-clip: padding-box;
+  border: 3px solid transparent;
+  border-radius: 99px;
+  min-height: 48px;
+}
+html:has(.cl-root)::-webkit-scrollbar-thumb:horizontal,
+html:has(.cl-root) ::-webkit-scrollbar-thumb:horizontal {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(90deg, var(--cl-sb-a), var(--cl-sb-b));
+  background-clip: padding-box;
+  min-width: 48px;
+}
+html:has(.cl-root)::-webkit-scrollbar-thumb:hover,
+html:has(.cl-root) ::-webkit-scrollbar-thumb:hover {
+  border-width: 2px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, var(--cl-sb-hover-a), var(--cl-sb-hover-b));
+  background-clip: padding-box;
+}
+html:has(.cl-root)::-webkit-scrollbar-thumb:active,
+html:has(.cl-root) ::-webkit-scrollbar-thumb:active {
+  border-width: 2px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5);
+}
+
 .cl-root {
   --cl-bg: #ffffff;
   --cl-soft: #f3f6fb;
@@ -628,12 +707,14 @@ html:has(.cl-root) body {
 /* desktop: the question list scrolls inside the column, fading at its edges */
 @media (min-width: 1024px) {
   .cl-faq-list {
-    scrollbar-width: thin;
-    scrollbar-color: var(--cl-rule) transparent;
     mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 28px), transparent);
   }
-  .cl-faq-list::-webkit-scrollbar { display: block; width: 6px; }
-  .cl-faq-list::-webkit-scrollbar-thumb { background: var(--cl-rule); border-radius: 99px; }
+  /* the build-progress pill (top of this file), slimmer and on clear glass */
+  html:has(.cl-root) .cl-faq-list::-webkit-scrollbar { display: block; width: 8px; background: transparent; }
+  html:has(.cl-root) .cl-faq-list::-webkit-scrollbar-track { box-shadow: none; }
+  @supports not selector(::-webkit-scrollbar) {
+    .cl-faq-list { scrollbar-width: thin; scrollbar-color: #2563eb transparent; }
+  }
 }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 

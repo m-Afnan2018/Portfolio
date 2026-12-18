@@ -48,6 +48,32 @@ export function ClientMotion() {
       });
     }
 
+    // scrollbar tone follows the band under the middle of the screen (dark
+    // ink, CTA blue, light paper): a few attribute flips per full scroll,
+    // read by clients.css. Each section's tone comes from its own background.
+    const toneOf = (el: Element) => {
+      const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+      if (!m || (m[3] !== undefined && Number(m[3]) < 0.5)) return "light";
+      const [r, g, b] = m.map(Number);
+      const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+      if (lum < 0.2) return "dark";
+      return b > r * 1.6 && lum < 0.6 ? "blue" : "light";
+    };
+    const bands = document.querySelectorAll(".cl-root main > section, .cl-root section[id], .cl-root footer");
+    const tones = new Map<Element, string>();
+    bands.forEach((el) => tones.set(el, toneOf(el)));
+    const toneIo = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) html.dataset.clTone = tones.get(e.target) ?? "light";
+      },
+      { rootMargin: "-49.5% 0px -49.5% 0px" },
+    );
+    bands.forEach((el) => toneIo.observe(el));
+    cleanups.push(() => {
+      toneIo.disconnect();
+      delete html.dataset.clTone;
+    });
+
     if (reduced) {
       html.classList.add("cl-done");
       return () => cleanups.forEach((fn) => fn());

@@ -92,8 +92,6 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  scrollbar-color: var(--line-strong) transparent;
-  scrollbar-width: thin;
 }
 
 html.lenis,
@@ -119,31 +117,66 @@ body {
   color: var(--selection-text);
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* ─── scrollbars ────────────────────────────────────────────────────────────
+   Dev version: an X11 / GTK-classic bar in the IDE's colours. A square block
+   thumb (the terminal cursor) with an xterm "≡" grip, sliding on a 1px rail
+   like a tmux pane divider. Bright on hover, accent green while dragged.
+   Chromium + Safari draw these; Firefox gets the plain colours below — the
+   standard properties are kept out of the others on purpose, because in
+   Chrome 121+ they switch every ::-webkit-scrollbar style off (and inherit,
+   which is how code panels ended up with the OS's white, arrowed bars).
+   HR and client versions restyle this in hr.css / clients.css. */
+:root,
+[data-theme] {
+  --sb-thumb: color-mix(in srgb, var(--primary) 42%, transparent);
+  --sb-thumb-hover: var(--primary);
+  --sb-thumb-active: var(--accent);
+  --sb-grip: var(--bg);
+  --sb-rail: var(--line);
 }
-::-webkit-scrollbar-track {
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--sb-thumb) transparent;
+  }
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
   background: transparent;
 }
+::-webkit-scrollbar-button {
+  display: none;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-track {
+  background: linear-gradient(90deg, transparent calc(50% - 0.5px), var(--sb-rail) 0 calc(50% + 0.5px), transparent 0);
+}
+::-webkit-scrollbar-track:horizontal {
+  background: linear-gradient(180deg, transparent calc(50% - 0.5px), var(--sb-rail) 0 calc(50% + 0.5px), transparent 0);
+}
 ::-webkit-scrollbar-thumb {
-  background: var(--sb-thumb, var(--line-strong));
-  border-radius: 8px;
-  border: 2px solid var(--sb-track, var(--bg));
+  /* grip: three 1px lines, centred */
+  background: repeating-linear-gradient(180deg, var(--sb-grip) 0 1px, transparent 1px 3px) center / 4px 7px no-repeat,
+    var(--sb-thumb);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+  border-radius: 1px;
+  min-height: 32px;
+}
+::-webkit-scrollbar-thumb:horizontal {
+  background: repeating-linear-gradient(90deg, var(--sb-grip) 0 1px, transparent 1px 3px) center / 7px 4px no-repeat,
+    var(--sb-thumb);
+  background-clip: padding-box;
+  min-width: 32px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #22d3ee, #2563eb);
+  background-color: var(--sb-thumb-hover);
 }
-/* each version's scrollbar sits on its own paper */
-html:has(.hr-root) {
-  --sb-thumb: #d0d0d0;
-  --sb-track: #ffffff;
-  scrollbar-color: #d0d0d0 #ffffff;
-}
-html:has(.cl-root) {
-  --sb-thumb: #cbd5e1;
-  --sb-track: #ffffff;
-  scrollbar-color: #cbd5e1 #ffffff;
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--sb-thumb-active);
 }
 
 /* inputs inside their own focused frame (terminal, palette) opt out — the caret is the focus cue */

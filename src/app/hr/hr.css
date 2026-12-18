@@ -13,6 +13,63 @@ html:has(.hr-root) body {
   background: #ffffff;
 }
 
+/* Scrollbar: the margin ruler of a printed brief. Fine ticks every 8px, a
+   longer one every 40px, and an ink-blue marker riding beside them, like a
+   highlighter down the margin. (Vars live on html: its scrollbar can't see
+   .hr-root's.) Firefox gets the plain colours. */
+html:has(.hr-root) {
+  --hr-sb-ink: #2447c4;
+  --hr-sb-tick: #d0d0d0;
+  --hr-sb-tick-major: #a9adb6;
+}
+@supports not selector(::-webkit-scrollbar) {
+  html:has(.hr-root) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--hr-sb-ink) #ffffff;
+  }
+}
+html:has(.hr-root)::-webkit-scrollbar,
+html:has(.hr-root) ::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+  background: #ffffff;
+}
+html:has(.hr-root)::-webkit-scrollbar-track,
+html:has(.hr-root) ::-webkit-scrollbar-track {
+  background:
+    repeating-linear-gradient(180deg, var(--hr-sb-tick-major) 0 1px, transparent 1px 40px) 2px 0 / 6px 100% no-repeat,
+    repeating-linear-gradient(180deg, var(--hr-sb-tick) 0 1px, transparent 1px 8px) 2px 0 / 3px 100% no-repeat,
+    linear-gradient(90deg, var(--hr-sb-tick) 0 1px, transparent 0) 0 0 / 100% 100% no-repeat;
+}
+html:has(.hr-root)::-webkit-scrollbar-track:horizontal,
+html:has(.hr-root) ::-webkit-scrollbar-track:horizontal {
+  background:
+    repeating-linear-gradient(90deg, var(--hr-sb-tick-major) 0 1px, transparent 1px 40px) 0 2px / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, var(--hr-sb-tick) 0 1px, transparent 1px 8px) 0 2px / 100% 3px no-repeat,
+    linear-gradient(180deg, var(--hr-sb-tick) 0 1px, transparent 0) 0 0 / 100% 100% no-repeat;
+}
+html:has(.hr-root)::-webkit-scrollbar-thumb,
+html:has(.hr-root) ::-webkit-scrollbar-thumb {
+  /* sits right of the ticks: transparent borders + padding-box clip */
+  background: var(--hr-sb-ink);
+  background-clip: padding-box;
+  border: solid transparent;
+  border-width: 2px 2px 2px 8px;
+  border-radius: 1px;
+}
+html:has(.hr-root)::-webkit-scrollbar-thumb:horizontal,
+html:has(.hr-root) ::-webkit-scrollbar-thumb:horizontal {
+  border-width: 8px 2px 2px 2px;
+}
+html:has(.hr-root)::-webkit-scrollbar-thumb:hover,
+html:has(.hr-root) ::-webkit-scrollbar-thumb:hover {
+  background-color: #1a3699;
+}
+html:has(.hr-root)::-webkit-scrollbar-thumb:active,
+html:has(.hr-root) ::-webkit-scrollbar-thumb:active {
+  background-color: #15171c;
+}
+
 .hr-root {
   --hr-paper: #ffffff;
   --hr-card: #fafafa;
