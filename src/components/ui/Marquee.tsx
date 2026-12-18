@@ -22,9 +22,18 @@ export function Marquee({ items, className, outlineEvery = 2 }: { items: string[
       const el = track.current!;
       let x = 0;
       let dir = -1;
+      let lastSkew = NaN;
+      // measured on resize, not per frame: reading scrollWidth after other
+      // tickers wrote styles forced a full layout every frame
+      let half = el.scrollWidth / 2;
+      const ro = new ResizeObserver(() => (half = el.scrollWidth / 2));
+      ro.observe(el);
+      // off-screen marquees don't need to move
+      let onScreen = true;
+      const io = new IntersectionObserver(([e]) => (onScreen = e.isIntersecting), { rootMargin: "200px 0px" });
+      io.observe(root.current!);
       const tick = (_t: number, dt: number) => {
-        const half = el.scrollWidth / 2;
-        if (!half || paused.current) return;
+        if (!half || paused.current || !onScreen) return;
         let speed = 0.025; // px per ms in reduced mode
         let skew = 0;
         if (!reduced) {
@@ -35,10 +44,19 @@ export function Marquee({ items, className, outlineEvery = 2 }: { items: string[
         x += dir * speed * Math.min(dt, 64);
         if (x <= -half) x += half;
         if (x > 0) x -= half;
-        gsap.set(el, { x, skewX: skew });
+        if (Math.abs(skew - lastSkew) > 0.01) {
+          gsap.set(el, { x, skewX: skew });
+          lastSkew = skew;
+        } else {
+          gsap.set(el, { x });
+        }
       };
       gsap.ticker.add(tick);
-      return () => gsap.ticker.remove(tick);
+      return () => {
+        gsap.ticker.remove(tick);
+        ro.disconnect();
+        io.disconnect();
+      };
     },
     { scope: root, dependencies: [reduced], revertOnUpdate: true },
   );

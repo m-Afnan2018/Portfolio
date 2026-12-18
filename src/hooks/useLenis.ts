@@ -123,23 +123,32 @@ export function useSmoothScroll(reduced: boolean) {
       scrollState.pulse *= Math.pow(0.97, decay);
     };
 
-    gsap.ticker.add(tick);
+    // first in the ticker: Lenis' scrollTo needs a clean layout, so it runs
+    // before GSAP writes this frame's tween styles (else: a forced layout per frame)
+    gsap.ticker.add(tick, false, true);
     gsap.ticker.lagSmoothing(0);
     ScrollTrigger.addEventListener("refresh", measure);
     // Content height changes (filters, fonts, images) → re-measure pins.
-    // Debounced and height-gated so pin-spacer changes can't loop.
-    const ro = new ResizeObserver(() => {
+    // Debounced and height-gated so pin-spacer changes can't loop. A refresh
+    // re-lays-out the whole page (100 ms+), so it waits until scrolling stops:
+    // mid-scroll it was a visible hitch and could jump pinned sections.
+    const refreshWhenIdle = () => {
       clearTimeout(roTimer);
       roTimer = setTimeout(() => {
+        if (lenisInstance?.isScrolling) return refreshWhenIdle();
         if (Math.abs(document.body.scrollHeight - lastHeight) > 4) ScrollTrigger.refresh();
       }, 250);
-    });
+    };
+    const ro = new ResizeObserver(refreshWhenIdle);
     ro.observe(document.body);
     measure();
     ScrollTrigger.refresh();
     // Pins can be created/re-created after mount (e.g. when the mobile/GPU
     // flags resolve) without a global refresh event — re-measure cheaply.
-    const remeasure = setInterval(measure, 800);
+    // (skipped while scrolling: the reads force a layout, which stutters a scroll)
+    const remeasure = setInterval(() => {
+      if (!lenisInstance?.isScrolling) measure();
+    }, 800);
 
     return () => {
       gsap.ticker.remove(tick);

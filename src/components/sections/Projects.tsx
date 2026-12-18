@@ -123,8 +123,13 @@ export function Projects({ snippets }: { snippets: Record<string, string> }) {
       });
       // velocity skew
       const skewTo = gsap.quickTo("[data-hcard]", "skewX", { duration: 0.5, ease: "power3.out" });
+      let lastSkew = 0;
       const tick = () => {
-        skewTo(gsap.utils.clamp(-6, 6, -scrollState.velocity * 0.18));
+        // quickTo restarts a tween on every call: only call it when the skew moves
+        const skew = Math.round(gsap.utils.clamp(-6, 6, -scrollState.velocity * 0.18) * 20) / 20;
+        if (skew === lastSkew) return;
+        lastSkew = skew;
+        skewTo(skew);
       };
       gsap.ticker.add(tick);
       return () => gsap.ticker.remove(tick);

@@ -117,10 +117,22 @@ export function HoverPreview() {
     };
     window.addEventListener("pointermove", onMove, { passive: true });
 
+    let shown = false;
     const loop = () => {
       raf = requestAnimationFrame(loop);
       t += 0.016;
       alpha += (target - alpha) * 0.12;
+      // hidden and settled: skip the per-frame style writes entirely
+      if (target === 0 && alpha < 0.005) {
+        x = mx;
+        y = my;
+        if (shown) {
+          c.style.opacity = "0";
+          shown = false;
+        }
+        return;
+      }
+      shown = true;
       const k = reduced ? 1 : 0.14;
       const nx = x + (mx - x) * k;
       const ny = y + (my - y) * k;

@@ -68,9 +68,12 @@ export function Infra({ filesHtml }: { filesHtml: string[] }) {
       return;
     }
     let last = -2;
+    let lastP = NaN;
     const tick = () => {
       const local = scrollState.local.infra ?? 0;
       const p = pipelineProgress(isMobile ? Math.min(1, local * 1.6) : local);
+      if (p === lastP) return;
+      lastP = p;
       if (fill.current) fill.current.style.transform = `scaleX(${p / (pipeline.length - 1)})`;
       const s = p <= 0 ? -1 : Math.floor(p + 0.02);
       if (s !== last) {

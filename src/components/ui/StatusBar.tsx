@@ -38,9 +38,14 @@ export function StatusBar() {
 
   // Ln / % update every frame without React renders
   useEffect(() => {
+    let ln = "";
+    let pct = "";
     const tick = () => {
-      if (lnRef.current) lnRef.current.textContent = `Ln ${Math.floor(scrollState.y / 24) + 1}, Col 1`;
-      if (pctRef.current) pctRef.current.textContent = `${Math.round(scrollState.progress * 100)}%`;
+      // write only on change: every text write dirties layout for the whole frame
+      const nextLn = `Ln ${Math.floor(scrollState.y / 24) + 1}, Col 1`;
+      const nextPct = `${Math.round(scrollState.progress * 100)}%`;
+      if (nextLn !== ln && lnRef.current) lnRef.current.textContent = ln = nextLn;
+      if (nextPct !== pct && pctRef.current) pctRef.current.textContent = pct = nextPct;
     };
     gsap.ticker.add(tick);
     return () => gsap.ticker.remove(tick);

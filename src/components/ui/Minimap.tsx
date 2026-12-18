@@ -27,14 +27,22 @@ export function Minimap() {
     };
     ScrollTrigger.addEventListener("refresh", measure);
     measure();
+    // track height is cached: reading clientHeight each frame forced a layout each frame
+    let h = track.current?.clientHeight ?? 0;
+    const ro = new ResizeObserver(() => (h = track.current?.clientHeight ?? 0));
+    if (track.current) ro.observe(track.current);
+    let lastY = -1;
     const tick = () => {
-      const h = track.current?.clientHeight ?? 0;
-      if (slider.current) slider.current.style.transform = `translateY(${scrollState.progress * (1 - vp) * h}px)`;
+      const y = Math.round(scrollState.progress * (1 - vp) * h * 2) / 2;
+      if (y === lastY || !slider.current) return;
+      lastY = y;
+      slider.current.style.transform = `translateY(${y}px)`;
     };
     gsap.ticker.add(tick);
     return () => {
       ScrollTrigger.removeEventListener("refresh", measure);
       gsap.ticker.remove(tick);
+      ro.disconnect();
     };
   }, [vp]);
 

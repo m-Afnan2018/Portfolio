@@ -278,7 +278,8 @@ html:has(.cl-root) {
 /* Film grain (SVG turbulence, static, GPU-cheap — intentionally not animated) */
 .grain {
   position: fixed;
-  inset: -50%;
+  /* static, so viewport-sized is enough (it was 4× the screen, all blended) */
+  inset: 0;
   z-index: 60;
   pointer-events: none;
   opacity: var(--grain-opacity);
