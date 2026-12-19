@@ -94,7 +94,7 @@ export function Cursor() {
   const big = label !== null;
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-[100] mix-blend-difference" style={{ opacity: moved ? 1 : 0 }}>
+    <div aria-hidden className="cursor-layer pointer-events-none fixed inset-0 z-[100] mix-blend-difference" style={{ opacity: moved ? 1 : 0 }}>
       <div ref={dot} className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2">
         <div className="relative h-3 w-3">
           <span className="absolute left-1/2 top-0 h-3 w-px -translate-x-1/2 bg-white" />

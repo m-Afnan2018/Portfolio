@@ -90,6 +90,12 @@ export function useSmoothScroll(reduced: boolean) {
   useEffect(() => {
     let ranges: Range[] = [];
     let lastY = window.scrollY;
+    // Read from a scroll listener (or Lenis' own value), never window.scrollY in
+    // the ticker: that read forces a layout whenever the frame's DOM is dirty —
+    // on the persona gate that was a full-document layout on every hover frame.
+    let nativeY = lastY;
+    const onScroll = () => (nativeY = window.scrollY);
+    window.addEventListener("scroll", onScroll, { passive: true });
     let lastHeight = 0;
     // cached: reading scrollHeight every frame forces a layout every frame
     let maxScroll = 1;
@@ -123,7 +129,7 @@ export function useSmoothScroll(reduced: boolean) {
 
     const tick = (time: number, deltaMs: number) => {
       lenisInstance?.raf(time * 1000);
-      const y = window.scrollY;
+      const y = lenisInstance ? lenisInstance.scroll : nativeY;
       const vh = window.innerHeight;
       const max = maxScroll;
       const rawV = lenisInstance
@@ -179,12 +185,14 @@ export function useSmoothScroll(reduced: boolean) {
     // Pins can be created/re-created after mount (e.g. when the mobile/GPU
     // flags resolve) without a global refresh event — re-measure cheaply.
     // (skipped while scrolling: the reads force a layout, which stutters a scroll)
+    // (and while the persona gate covers the page: nothing to measure for)
     const remeasure = setInterval(() => {
-      if (!lenisInstance?.isScrolling) measure();
+      if (!lenisInstance?.isScrolling && !document.documentElement.classList.contains("js-ask")) measure();
     }, 800);
 
     return () => {
       gsap.ticker.remove(tick);
+      window.removeEventListener("scroll", onScroll);
       ScrollTrigger.removeEventListener("refresh", measure);
       ro.disconnect();
       clearTimeout(roTimer);

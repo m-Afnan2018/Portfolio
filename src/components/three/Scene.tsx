@@ -17,14 +17,20 @@ import { scenePalette } from "./palette";
 import { useScrollStore, useReducedMotionFlag } from "@/hooks/useScrollStore";
 import { reportProgress } from "@/lib/loadProgress";
 
-function ReadyReporter() {
+function ReadyReporter({ onWarm }: { onWarm: () => void }) {
   let frames = 0;
   useFrame(() => {
     frames++;
-    if (frames === 3) reportProgress("scene", 1);
+    if (frames === 3) {
+      reportProgress("scene", 1);
+      onWarm();
+    }
   });
   return null;
 }
+
+/** The "who's visiting?" gate (html.js-ask) covers the canvas until it starts to fade. */
+const gateUp = () => document.documentElement.classList.contains("js-ask");
 
 /** Below lg the page stacks into one column — there is no free side for the Core. */
 const STACKED_MQ = "(max-width: 1023px)";
@@ -44,6 +50,11 @@ export default function Scene() {
   const leaving = useScrollStore((s) => s.checkout !== null);
   const stacked = useSyncExternalStore(subscribeStacked, getStacked, () => false);
   const [visible, setVisible] = useState(true);
+  // Under the opaque persona gate nothing of the scene is visible: render the
+  // first frames (shaders compile, the loader hears "scene ready"), then hold
+  // until the gate starts fading out — the gate's own animations get the GPU.
+  const [gated, setGated] = useState(gateUp);
+  const [warm, setWarm] = useState(false);
   // Scene is client-only (next/dynamic, ssr:false) and mounts after #app-root exists.
   const [eventSource] = useState<HTMLElement | undefined>(() => document.getElementById("app-root") ?? undefined);
 
@@ -60,6 +71,10 @@ export default function Scene() {
   useEffect(() => {
     const onVis = () => setVisible(document.visibilityState === "visible");
     document.addEventListener("visibilitychange", onVis);
+    const ungate = () => setGated(false);
+    window.addEventListener("persona:reveal", ungate);
+    const watch = new MutationObserver(() => !gateUp() && ungate());
+    watch.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
     // texture progress → loader
     const mgr = THREE.DefaultLoadingManager;
@@ -68,6 +83,8 @@ export default function Scene() {
     const t = setTimeout(() => reportProgress("textures", 1), 6000); // never block the loader on a slow image
     return () => {
       document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("persona:reveal", ungate);
+      watch.disconnect();
       clearTimeout(t);
     };
   }, []);
@@ -79,7 +96,7 @@ export default function Scene() {
       aria-hidden
       eventSource={eventSource}
       eventPrefix="client"
-      frameloop={visible && !leaving ? "always" : "never"}
+      frameloop={visible && !leaving && (!gated || !warm) ? "always" : "never"}
       dpr={[1, 1 + (maxDpr - 1) * quality]}
       camera={{ position: [0, 0, 8], fov: 40, near: 0.1, far: 100 }}
       flat
@@ -97,7 +114,7 @@ export default function Scene() {
       <Core count={count} palette={palette} isMobile={isMobile || stacked} reduced={reduced} lowTier={lowTier} />
       <CameraRig reduced={reduced} />
       {!lowTier && <Effects dark={palette.additive} />}
-      <ReadyReporter />
+      <ReadyReporter onWarm={() => setWarm(true)} />
     </Canvas>
   );
 }

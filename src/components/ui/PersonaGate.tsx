@@ -64,8 +64,8 @@ function DevScene() {
   return (
     <div aria-hidden className="absolute inset-0">
       <div className="pg-grid absolute inset-0" />
-      <div className="absolute -top-[20%] -right-[30%] h-[70%] w-[90%] rounded-full bg-[#22d3ee] opacity-[0.12] blur-[90px]" />
-      <div className="absolute top-[16%] right-[8%] left-[10%] hidden font-mono text-[clamp(11px,0.95vw,14px)] leading-[1.9] text-white/75 lg:block">
+      <div className="pg-glow absolute -top-[20%] -right-[30%] h-[70%] w-[90%] [--c:rgba(34,211,238,0.14)] lg:right-auto lg:left-[25%] lg:w-[57%]" />
+      <div className="absolute top-[16%] left-[6.4%] hidden font-mono text-[clamp(11px,0.95vw,14px)] leading-[1.9] text-white/75 lg:block">
         {CODE.map((line, i) => (
           <p
             key={i}
@@ -86,7 +86,15 @@ function HrScene() {
   return (
     <div aria-hidden className="absolute inset-0">
       <div className="pg-ruled absolute inset-0" />
-      <div className="absolute top-[14%] left-1/2 hidden w-[min(62%,240px)] -translate-x-1/2 lg:block">
+    </div>
+  );
+}
+
+/** Panel-relative (not in the fixed-width scene layer): stays centred as the panel flexes. */
+function HrCard() {
+  return (
+    <div aria-hidden className="pg-pin absolute inset-0 hidden lg:block">
+      <div className="absolute top-[14%] left-1/2 w-[min(62%,240px)] -translate-x-1/2">
         <div className="pg-float -rotate-3 rounded-[10px] border border-[#e6e6e6] bg-[#fafafa] p-4 shadow-[0_24px_50px_-24px_rgba(21,23,28,0.45)]">
           <div className="flex items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#15171c] text-[10px] font-bold text-white">
@@ -119,16 +127,16 @@ function HrScene() {
 function ClientScene() {
   return (
     <div aria-hidden className="absolute inset-0">
-      <div className="pg-drift absolute -top-[20%] -left-[30%] h-[70%] w-[120%] rounded-full bg-[#38bdf8] opacity-50 blur-[80px]" />
-      <div className="pg-drift pg-drift-2 absolute -right-[30%] bottom-[10%] h-[60%] w-[100%] rounded-full bg-[#0b1120] opacity-40 blur-[90px]" />
-      <div className="absolute top-[16%] left-[10%] hidden flex-col gap-3 lg:flex">
+      <div className="pg-drift pg-glow absolute -top-[20%] -left-[30%] h-[70%] w-[120%] [--c:rgba(56,189,248,0.55)] lg:-left-[19%] lg:w-[76%]" />
+      <div className="pg-drift pg-drift-2 pg-glow absolute -right-[30%] bottom-[10%] h-[60%] w-[100%] [--c:rgba(11,17,32,0.45)] lg:right-auto lg:left-[19%] lg:w-[64%]" />
+      <div className="absolute top-[16%] left-[6.4%] hidden flex-col gap-3 lg:flex">
         {[
           ["✓", "Update is live", "deployed in 42s"],
           ["✉", "New enquiry", "contact form · now"],
         ].map(([g, t, m], i) => (
           <span
             key={t}
-            className="pg-float flex w-fit items-center gap-2.5 rounded-[14px] border border-white/25 bg-white/15 px-3 py-2 text-white backdrop-blur-md"
+            className="pg-float flex w-fit items-center gap-2.5 rounded-[14px] border border-white/25 bg-white/[0.18] px-3 py-2 text-white shadow-[0_10px_30px_-16px_rgba(11,17,32,0.5)]"
             style={{ animationDelay: `${i * 1.4}s`, marginLeft: i ? "18%" : 0 }}
           >
             <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-white/20 text-[12px]">
@@ -156,6 +164,7 @@ const PANELS: Record<
     sub: string;
     accent: string;
     scene: ReactNode;
+    pinned?: ReactNode;
     tag: string;
   }
 > = {
@@ -179,6 +188,7 @@ const PANELS: Record<
     sub: "text-[#15171c]/60",
     accent: "bg-[#15171c] text-white",
     scene: <HrScene />,
+    pinned: <HrCard />,
     tag: "/hr",
   },
   client: {
@@ -216,7 +226,10 @@ export function PersonaGate() {
       else raf = requestAnimationFrame(hold);
     };
     hold();
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      document.documentElement.classList.remove("js-gate-out", "js-reveal");
+    };
   }, []);
 
   function choose(p: Persona) {
@@ -227,10 +240,18 @@ export function PersonaGate() {
     playSound("whoosh");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (p === "dev") {
-      setTimeout(() => setFade(true), reduced ? 0 : 950);
+      setTimeout(
+        () => {
+          document.documentElement.classList.add("js-reveal");
+          window.dispatchEvent(new Event("persona:reveal"));
+          setFade(true);
+        },
+        reduced ? 0 : 950,
+      );
       return;
     }
     // drop the scroll lock now; data-leaving keeps the gate visible until the route changes
+    document.documentElement.classList.add("js-gate-out");
     document.documentElement.classList.remove("js-ask");
     const target = personas.find((x) => x.id === p)!.href;
     router.prefetch(target);
@@ -245,7 +266,7 @@ export function PersonaGate() {
 
   /** developer chosen and the gate has faded → hand over to the loader */
   function release() {
-    document.documentElement.classList.remove("js-ask");
+    document.documentElement.classList.remove("js-ask", "js-reveal");
     window.dispatchEvent(new Event("persona:chosen"));
     if (!document.documentElement.classList.contains("js-boot")) getLenis()?.start();
     setOpen(false);
@@ -299,7 +320,7 @@ export function PersonaGate() {
         )}
         style={{ animationDelay: "0.7s" }}
       >
-        <div className="flex items-center gap-3 rounded-full border border-white/15 bg-[#0b1120]/75 py-1.5 pr-5 pl-1.5 text-white shadow-[0_20px_50px_-20px_rgba(0,0,0,0.7)] backdrop-blur-xl">
+        <div className="flex items-center gap-3 rounded-full border border-white/15 bg-[#0b1120]/90 py-1.5 pr-5 pl-1.5 text-white shadow-[0_20px_50px_-20px_rgba(0,0,0,0.7)]">
           <BrandMark size={32} draw className="!rounded-full" />
           <h1 id="persona-title" className="text-[14px] whitespace-nowrap sm:text-[15px]">
             <span className="text-white/60">Hi, I&apos;m {profile.firstName} —</span>{" "}
@@ -338,6 +359,7 @@ export function PersonaGate() {
               style={{ flexGrow: grow, animationDelay: `${0.05 + i * 0.12}s` }}
             >
               <div className="pg-scene absolute inset-0">{c.scene}</div>
+              {c.pinned}
               {i > 0 && (
                 <span
                   aria-hidden
@@ -411,7 +433,7 @@ export function PersonaGate() {
         type="button"
         onClick={() => choose("dev")}
         className={cn(
-          "pg-in absolute top-7 right-6 z-20 hidden rounded-full border border-white/15 bg-[#0b1120]/70 px-4 py-2 font-mono text-[11px] tracking-[0.12em] text-white/70 uppercase backdrop-blur-xl transition-[color,opacity] duration-500 hover:text-white lg:block",
+          "pg-in absolute top-7 right-6 z-20 hidden rounded-full border border-white/15 bg-[#0b1120]/90 px-4 py-2 font-mono text-[11px] tracking-[0.12em] text-white/70 uppercase transition-[color,opacity] duration-500 hover:text-white lg:block",
           leaving && "pointer-events-none opacity-0",
         )}
         style={{ animationDelay: "1.1s" }}
