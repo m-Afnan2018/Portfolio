@@ -10,6 +10,7 @@
  *    values type in, the ring fills, a draft dot pulses; on send it's
  *    stamped SENT ✓
  *  · "Send me this quote" in Pricing (cl:quote) pre-fills it and jumps to step 3
+ *  · a business name typed under the hero (cl:brand) lands on the card too
  * Sends through the same server action as every other contact form.
  */
 import {
@@ -27,6 +28,8 @@ import { inquiryOptions } from "@/data/clients";
 import { profile } from "@/data/profile";
 
 type Brief = {
+  /** typed into the address bar under the hero (SiteWindow) */
+  business: string;
   type: string;
   budget: string;
   timeline: string;
@@ -40,6 +43,7 @@ type Brief = {
   waSame: boolean;
 };
 const EMPTY: Brief = {
+  business: "",
   type: "",
   budget: "",
   timeline: "",
@@ -174,6 +178,17 @@ export function InquirySection() {
     return () => window.removeEventListener("cl:quote", onQuote);
   }, []);
 
+  // business name typed into the address bar under the hero
+  useEffect(() => {
+    const onBrand = (e: Event) => {
+      const business = (e as CustomEvent<string>).detail;
+      setSent(false);
+      setB((s) => ({ ...s, business }));
+    };
+    window.addEventListener("cl:brand", onBrand);
+    return () => window.removeEventListener("cl:brand", onBrand);
+  }, []);
+
   const okDetails = b.details.trim().length >= 10;
   const okName = b.name.trim().length >= 2;
   const okPhone = phoneOk(b.phone);
@@ -191,6 +206,7 @@ export function InquirySection() {
 
   const submit = () => {
     const header = [`Project: ${b.type}`, `Budget: ${b.budget}`, `Timeline: ${b.timeline}`];
+    if (b.business) header.unshift(`Business: ${b.business}`);
     header.push(`Phone: ${b.phone.trim()}`, `WhatsApp: ${waNumber}${b.waSame ? " (same as phone)" : ""}`);
     if (b.website.trim()) header.push(`Current website: ${b.website.trim()}`);
     const parsed = contactSchema.safeParse({
@@ -316,6 +332,7 @@ export function InquirySection() {
                 <span className="font-mono text-[11px] text-white/35">{STEPS[step]}</span>
               </div>
               <dl className="mt-4">
+                {b.business && <BriefRow label="Business" value={b.business} />}
                 <BriefRow label="Project" value={b.type} />
                 <BriefRow label="Budget" value={b.budget} />
                 <BriefRow label="Timeline" value={b.timeline} />

@@ -20,7 +20,7 @@ import { BrandMark } from "@/components/brand/BrandMark";
 import { ClientMotion } from "@/components/clients/ClientMotion";
 import { ClientHero } from "@/components/clients/ClientHero";
 import { ServicesIndex } from "@/components/clients/ServicesIndex";
-import { ServiceRibbons } from "@/components/clients/ServiceRibbons";
+import { SiteWindow } from "@/components/clients/SiteWindow";
 import { WhySection } from "@/components/clients/WhySection";
 import { WorkSection } from "@/components/clients/WorkSection";
 import { PricingSection } from "@/components/clients/PricingSection";
@@ -157,7 +157,7 @@ export default async function WorkWithMePage() {
       <main id="cl-main">
         <ClientHero years={years} />
 
-        <ServiceRibbons />
+        <SiteWindow />
 
         {/* ── services ── */}
         <section

@@ -510,22 +510,3 @@ export const buildMoments = [
   { word: "Launch", day: 21, left: "First enquiry in 2 hours 🎉", right: "Performance 98" },
   { word: "Care", day: 30, left: "Monthly report sent", right: "Backup done · 2:00 AM" },
 ];
-
-/** words for the big scrolling band */
-export const marqueeWords = [
-  "Web apps",
-  "Online stores",
-  "Business websites",
-  "Hosting",
-  "Automation",
-  "Care plans",
-];
-/** the back tape of the crossing ribbons under the hero — outcomes, not services */
-export const ribbonPromises = [
-  "Fast",
-  "Secure",
-  "Mobile-first",
-  "SEO-ready",
-  "Easy to edit",
-  "Always online",
-];
