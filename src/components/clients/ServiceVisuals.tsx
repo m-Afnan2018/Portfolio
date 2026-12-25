@@ -122,11 +122,13 @@ function AppsVisual({ active }: { active: boolean }) {
           </dl>
           <div className="mt-3 flex h-[84px] items-end gap-2 rounded-[12px] border border-white/[0.07] bg-white/[0.03] px-3 pt-3 pb-2">
             {BARS[step].map((h, i) => (
-              <span
-                key={i}
-                className="flex-1 rounded-t-[4px] bg-gradient-to-t from-[#2563eb] to-[#38bdf8] transition-[height] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                style={{ height: `${h}%` }}
-              />
+              // full-height bars slide up behind a mask: no layout while they change
+              <span key={i} className="h-full flex-1 overflow-hidden">
+                <span
+                  className="block h-full rounded-t-[4px] bg-gradient-to-t from-[#2563eb] to-[#38bdf8] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                  style={{ transform: `translateY(${100 - h}%)` }}
+                />
+              </span>
             ))}
           </div>
           <p className="mt-3 text-[11px] font-semibold tracking-[0.12em] text-white/45 uppercase">

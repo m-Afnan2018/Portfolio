@@ -859,7 +859,9 @@ html.js-gate-out #app-root > :not(.persona-gate, .cursor-layer) {
 
 /* ─── performance: loops in off-screen sections stop repainting ─────────────── */
 [data-offscreen],
-[data-offscreen] * {
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
   animation-play-state: paused !important;
 }
 

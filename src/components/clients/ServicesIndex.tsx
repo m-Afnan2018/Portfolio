@@ -9,7 +9,7 @@
  * bar on the stage fills with the scroll and doubles as navigation.
  * Phones: each block carries its own scene inline; no sticky stage.
  */
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { services } from "@/data/clients";
 import { ServiceVisual } from "./ServiceVisuals";
@@ -21,6 +21,14 @@ const glow = (c: string) => ({ "--glow": c }) as CSSProperties;
 export function ServicesIndex() {
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const [onScreen, setOnScreen] = useState(false);
+
+  // the first scene is "active" from page load — hold it until it can be seen
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting));
+    io.observe(root.current!);
+    return () => io.disconnect();
+  }, []);
 
   useGSAP(
     () => {
@@ -75,7 +83,7 @@ export function ServicesIndex() {
             <div className="relative mb-8 h-[300px] overflow-hidden rounded-[24px] bg-[var(--cl-ink)] text-white sm:h-[380px] lg:hidden">
               <div className="cl-stage-bg absolute inset-0" style={glow(GLOW[i])} />
               <div className="absolute inset-5">
-                <ServiceVisual id={s.id} active={active === i} />
+                <ServiceVisual id={s.id} active={onScreen && active === i} />
               </div>
             </div>
 
@@ -165,7 +173,7 @@ export function ServicesIndex() {
                   aria-hidden={active !== i}
                   className="cl-stage-item absolute inset-x-10 top-6 bottom-10"
                 >
-                  <ServiceVisual id={s.id} active={active === i} />
+                  <ServiceVisual id={s.id} active={onScreen && active === i} />
                 </div>
               ))}
             </div>

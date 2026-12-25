@@ -9,6 +9,8 @@
  *   uptime       30-day heartbeat bars, the newest one pulsing
  *   score        performance ring that draws itself to 98
  *   feed         notifications cycling in: orders, enquiries, deploys…
+ * Everything that moves does so by transform or opacity, and the cards are
+ * tinted rather than backdrop-blurred: the background behind them never stops.
  * Everything is illustrative ("yourbusiness.com"). Timers pause off-screen;
  * reduced motion shows a still dashboard.
  */
@@ -90,7 +92,7 @@ const UPTIME = Array.from({ length: 30 }, (_, i) => (i === 11 ? "blip" : "ok"));
 export function LivePanel() {
   const root = useRef<HTMLDivElement>(null);
   const tilt = useRef<HTMLDivElement>(null);
-  const chart = useRef<SVGGElement>(null);
+  const chart = useRef<HTMLDivElement>(null);
   const [vals, setVals] = useState(seed);
   const [visitors, setVisitors] = useState(128);
   const [orders, setOrders] = useState(37);
@@ -138,11 +140,11 @@ export function LivePanel() {
   useLayoutEffect(() => {
     const g = chart.current;
     if (!g || !armed) return;
-    g.style.transition = "none";
-    g.style.transform = `translateX(${STEP}px)`;
-    void g.getBoundingClientRect();
-    g.style.transition = `transform ${TICK}ms linear`;
-    g.style.transform = "translateX(0px)";
+    const slide = g.animate(
+      [{ transform: `translateX(${(STEP / W) * 100}%)` }, { transform: "translateX(0)" }],
+      { duration: TICK, easing: "linear" },
+    );
+    return () => slide.cancel();
   }, [vals, armed]);
 
   // pointer tilt — the cards sit at different depths, so this reads as parallax
@@ -230,16 +232,6 @@ export function LivePanel() {
                 className="absolute inset-0 h-full w-full"
                 aria-hidden
               >
-                <defs>
-                  <linearGradient id="cl-area" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#38bdf8" stopOpacity="0.32" />
-                    <stop offset="1" stopColor="#2563eb" stopOpacity="0" />
-                  </linearGradient>
-                  <linearGradient id="cl-stroke" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0" stopColor="#2563eb" />
-                    <stop offset="1" stopColor="#67e8f9" />
-                  </linearGradient>
-                </defs>
                 {[0.25, 0.5, 0.75].map((y) => (
                   <line
                     key={y}
@@ -251,7 +243,24 @@ export function LivePanel() {
                     strokeDasharray="3 5"
                   />
                 ))}
-                <g ref={chart}>
+              </svg>
+              {/* the moving line is its own layer, so sliding it repaints nothing */}
+              <div ref={chart} className="absolute inset-0 will-change-transform" aria-hidden>
+                <svg
+                  viewBox={`0 0 ${W} ${H}`}
+                  preserveAspectRatio="none"
+                  className="h-full w-full overflow-visible"
+                >
+                  <defs>
+                    <linearGradient id="cl-area" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stopColor="#38bdf8" stopOpacity="0.32" />
+                      <stop offset="1" stopColor="#2563eb" stopOpacity="0" />
+                    </linearGradient>
+                    <linearGradient id="cl-stroke" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stopColor="#2563eb" />
+                      <stop offset="1" stopColor="#67e8f9" />
+                    </linearGradient>
+                  </defs>
                   <path d={area} fill="url(#cl-area)" />
                   <path
                     d={line}
@@ -260,13 +269,13 @@ export function LivePanel() {
                     strokeWidth="2.2"
                     vectorEffect="non-scaling-stroke"
                   />
-                </g>
-              </svg>
+                </svg>
+              </div>
               {/* the "now" dot rides the right end of the line */}
               <span
                 aria-hidden
-                className="absolute right-0 h-2.5 w-2.5 translate-x-1/2 -translate-y-1/2 rounded-full bg-[#67e8f9] shadow-[0_0_0_4px_rgba(103,232,249,0.18),0_0_18px_#67e8f9] transition-[top] duration-[1500ms] ease-linear"
-                style={{ top: `${(now[1] / H) * 100}%` }}
+                className="absolute top-0 right-0 h-2.5 w-2.5 translate-x-1/2 -translate-y-1/2 rounded-full bg-[#67e8f9] shadow-[0_0_0_4px_rgba(103,232,249,0.18),0_0_18px_#67e8f9] transition-transform duration-[1500ms] ease-linear"
+                style={{ transform: `translateY(${now[1]}px)` }}
               />
             </div>
 
@@ -358,9 +367,9 @@ export function LivePanel() {
               <motion.div
                 key={feedIx}
                 className="cl-glass cl-glass-strong absolute inset-0 flex items-center gap-3 overflow-hidden rounded-[16px] px-3.5"
-                initial={{ opacity: 0, y: 26, scale: 0.94, filter: "blur(6px)" }}
-                animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-                exit={{ opacity: 0, y: -22, scale: 0.96, filter: "blur(6px)" }}
+                initial={{ opacity: 0, y: 26, scale: 0.94 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -22, scale: 0.96 }}
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               >
                 <span

@@ -5,11 +5,15 @@
  *
  * A single full-screen fragment shader (raw WebGL, no three.js): domain-warped
  * noise flowing in the page's navy → royal → sky → cyan range, with a soft
- * light that follows the pointer. Rendered at reduced resolution and paused
- * whenever the hero is off-screen or the tab is hidden. Reduced motion → one
+ * light that follows the pointer. The image is soft and drifts slowly, so it's
+ * drawn small (a fixed pixel budget, whatever the screen) at 30fps and scaled
+ * up; the CSS grain on top adds the fine texture. Paused whenever the hero is off-screen or the tab is hidden. Reduced motion → one
  * still frame. No WebGL → the CSS gradient underneath simply shows.
  */
 import { useEffect, useRef } from "react";
+
+const PIXELS = 72_000; // about 340×210 — the noise costs the same on a laptop and a 4K screen
+const FRAME = 1000 / 30;
 
 const VERT = `
 attribute vec2 p;
@@ -33,7 +37,7 @@ float noise(vec2 p){
 float fbm(vec2 p){
   float v = 0.0, a = 0.5;
   mat2 m = mat2(1.6, 1.2, -1.2, 1.6);
-  for (int i = 0; i < 5; i++){ v += a * noise(p); p = m * p; a *= 0.5; }
+  for (int i = 0; i < 4; i++){ v += a * noise(p); p = m * p; a *= 0.5; }
   return v;
 }
 
@@ -74,8 +78,8 @@ void main(){
   col = mix(ink, col, 0.35 + 0.65 * calm);
   col = mix(col, ink, smoothstep(0.22, 0.0, uv.y));
 
-  // film grain
-  col += (hash(gl_FragCoord.xy + fract(uTime * 7.0)) - 0.5) * 0.03;
+  // a hair of dither against banding
+  col += (hash(gl_FragCoord.xy) - 0.5) * 0.008;
 
   gl_FragColor = vec4(mix(ink, col, uFade), 1.0);
 }
@@ -132,29 +136,35 @@ export function HeroShader({ className }: { className?: string }) {
     const uFade = gl.getUniformLocation(prog, "uFade");
 
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // render below native resolution — the image is soft by design
-    const scale = Math.min(devicePixelRatio, 1.5) * (innerWidth < 768 ? 0.4 : 0.55);
     const resize = () => {
-      c.width = Math.max(1, Math.round(c.clientWidth * scale));
-      c.height = Math.max(1, Math.round(c.clientHeight * scale));
+      const w = c.clientWidth || 1;
+      const h = c.clientHeight || 1;
+      const scale = Math.min(1, Math.sqrt(PIXELS / (w * h)));
+      c.width = Math.max(1, Math.round(w * scale));
+      c.height = Math.max(1, Math.round(h * scale));
       gl.viewport(0, 0, c.width, c.height);
       gl.uniform2f(uRes, c.width, c.height);
       if (!raf) draw(performance.now());
     };
 
     const mouse = { x: 0.72, y: 0.62, tx: 0.72, ty: 0.62 };
+    let moved: PointerEvent | null = null; // measured once per drawn frame, not per event
     const onMove = (e: PointerEvent) => {
-      const r = c.getBoundingClientRect();
-      mouse.tx = (e.clientX - r.left) / r.width;
-      mouse.ty = 1 - (e.clientY - r.top) / r.height;
+      moved = e;
     };
 
     let fade = reduced ? 1 : 0;
     const t0 = performance.now() - 20000; // start mid-flow, not at a seed pattern
     function draw(now: number) {
-      mouse.x += (mouse.tx - mouse.x) * 0.045;
-      mouse.y += (mouse.ty - mouse.y) * 0.045;
-      fade = Math.min(1, fade + 0.012);
+      if (moved) {
+        const r = c!.getBoundingClientRect();
+        mouse.tx = (moved.clientX - r.left) / r.width;
+        mouse.ty = 1 - (moved.clientY - r.top) / r.height;
+        moved = null;
+      }
+      mouse.x += (mouse.tx - mouse.x) * 0.09;
+      mouse.y += (mouse.ty - mouse.y) * 0.09;
+      fade = Math.min(1, fade + 0.024);
       gl!.uniform1f(uTime, (now - t0) / 1000);
       gl!.uniform2f(uMouse, mouse.x, mouse.y);
       gl!.uniform1f(uFade, fade);
@@ -163,8 +173,13 @@ export function HeroShader({ className }: { className?: string }) {
 
     let raf = 0;
     let visible = true;
+    let last = 0;
     const loop = (now: number) => {
-      draw(now);
+      // the 4ms slack keeps a 60Hz screen on every second frame
+      if (now - last >= FRAME - 4) {
+        last = now;
+        draw(now);
+      }
       raf = requestAnimationFrame(loop);
     };
     const start = () => {

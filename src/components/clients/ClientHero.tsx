@@ -127,12 +127,14 @@ export function ClientHero({ years }: { years?: number }) {
       });
 
       // ── scroll out: layers part at different speeds ──
+      // (stacked on phones, where drifting would slide the dashboard over the buttons)
+      const sideBySide = window.matchMedia("(min-width: 1024px)").matches;
       gsap
         .timeline({
           scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.6 },
         })
-        .to(q("[data-hero-copy]"), { yPercent: 18, autoAlpha: 0.15, ease: "none" }, 0)
-        .to(q("[data-panel-wrap]"), { yPercent: -22, scale: 0.92, ease: "none" }, 0)
+        .to(q("[data-hero-copy]"), { yPercent: sideBySide ? 18 : 0, autoAlpha: 0.15, ease: "none" }, 0)
+        .to(q("[data-panel-wrap]"), { yPercent: sideBySide ? -22 : 0, scale: 0.92, ease: "none" }, 0)
         .to(q("[data-hero-bg]"), { yPercent: 25, scale: 1.12, autoAlpha: 0.45, ease: "none" }, 0)
         .to(q("[data-hero-stats]"), { autoAlpha: 0, y: 40, ease: "none" }, 0);
 
